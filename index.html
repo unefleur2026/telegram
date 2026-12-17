@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rejoindre sur Telegram</title>
+  <style>
+    body { font-family: system-ui, sans-serif; min-height: 100vh; margin: 0; display: grid; place-items: center; text-align: center; background: #f4f6f8; color: #1c2733; }
+    a { display: inline-block; padding: 14px 24px; border-radius: 10px; background: #1b6fa8; color: #fff; text-decoration: none; }
+    small { display: block; margin-top: 20px; color: #55626e; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Ouverture de Telegram…</p>
+    <a id="lien" href="#">Ouvrir Telegram</a>
+    <small>Les ouvertures de ce lien sont comptées de façon anonyme.</small>
+  </main>
+
+  <script>
+    // ====== À MODIFIER ======
+    const LIEN_TELEGRAM = "https://t.me/+4jJHDP4U9tUxMmQ0";
+    const SUJET_NTFY = "clic-telegram-7k2m9xq4vb";
+    // ========================
+
+    document.getElementById("lien").href = LIEN_TELEGRAM;
+
+    const notification = fetch(
+      "https://ntfy.sh/" + SUJET_NTFY + "?title=Telegram&tags=bell",
+      {
+        method: "POST",
+        body: "Quelqu'un a ouvert ton lien Telegram",
+        keepalive: true
+      }
+    ).catch(() => {});
+
+    // Redirige dès que la notif est partie, ou après 1,5 s maximum
+    const delai = new Promise(ok => setTimeout(ok, 1500));
+    Promise.race([notification, delai]).then(() => {
+      location.replace(LIEN_TELEGRAM);
+    });
+  </script>
+</body>
+</html>
